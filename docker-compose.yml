@@ -1,0 +1,22 @@
+services:
+  rednorte-postgres:
+    image: postgres:16
+    container_name: rednorte-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rednorte_user
+      POSTGRES_PASSWORD: rednorte123
+      POSTGRES_DB: rednorte_admin_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - rednorte_postgres_data:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rednorte_user -d rednorte_admin_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  rednorte_postgres_data:
