@@ -49,7 +49,7 @@ function Login({ apiUrl, userType, onLoginSuccess, onGoRegister, onBack }) {
           Volver al inicio
         </button>
 
-        <h1>RedNorte</h1>
+        <h1 className="login-title">RedNorte</h1>
         <p className="subtitle">
           Ingreso {userType === "trabajador" ? "trabajador" : "paciente"}
         </p>

@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS usuarios (
+    id BIGSERIAL PRIMARY KEY,
+    rut VARCHAR(12) NOT NULL UNIQUE,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    nombre VARCHAR(255) NOT NULL,
+    apellido VARCHAR(255) NOT NULL,
+    telefono VARCHAR(255),
+    fecha_nacimiento DATE,
+    rol VARCHAR(255) NOT NULL CHECK (rol IN ('PACIENTE', 'ADMINISTRADOR')),
+    estado VARCHAR(255) NOT NULL CHECK (estado IN ('ACTIVO', 'INACTIVO')),
+    fecha_registro TIMESTAMP(6) NOT NULL
+);
