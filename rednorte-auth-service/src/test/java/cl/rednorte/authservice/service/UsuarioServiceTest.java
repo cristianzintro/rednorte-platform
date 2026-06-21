@@ -1,0 +1,131 @@
+package cl.rednorte.authservice.service;
+
+import cl.rednorte.authservice.dto.AuthResponse;
+import cl.rednorte.authservice.dto.LoginRequest;
+import cl.rednorte.authservice.dto.RegistroRequest;
+import cl.rednorte.authservice.model.EstadoUsuario;
+import cl.rednorte.authservice.model.Rol;
+import cl.rednorte.authservice.model.Usuario;
+import cl.rednorte.authservice.repository.UsuarioRepository;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+import java.time.LocalDate;
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class UsuarioServiceTest {
+
+    @Mock
+    private UsuarioRepository usuarioRepository;
+
+    @Mock
+    private PasswordEncoder passwordEncoder;
+
+    @InjectMocks
+    private UsuarioService usuarioService;
+
+    @Test
+    void registrarUsuario_deberiaGuardarUsuarioCuandoDatosSonValidos() {
+        RegistroRequest request = new RegistroRequest();
+        request.setRut("80111224-5");
+        request.setNombre("Paciente");
+        request.setApellido("Prueba");
+        request.setEmail("paciente.prueba@rednorte.cl");
+        request.setPassword("123456");
+        request.setTelefono("912345678");
+        request.setFechaNacimiento(LocalDate.of(2000, 1, 1));
+        request.setRol(Rol.PACIENTE);
+
+        when(usuarioRepository.existsByRut("80111224-5")).thenReturn(false);
+        when(usuarioRepository.existsByEmail("paciente.prueba@rednorte.cl")).thenReturn(false);
+        when(passwordEncoder.encode("123456")).thenReturn("PASSWORD_ENCRIPTADA");
+
+        when(usuarioRepository.save(any(Usuario.class))).thenAnswer(invocation -> {
+            Usuario usuario = invocation.getArgument(0);
+            usuario.setId(1L);
+            return usuario;
+        });
+
+        AuthResponse response = usuarioService.registrarUsuario(request);
+
+        assertNotNull(response);
+        assertEquals("Usuario registrado correctamente", response.getMensaje());
+        assertEquals("paciente.prueba@rednorte.cl", response.getEmail());
+        assertEquals(Rol.PACIENTE, response.getRol());
+        assertEquals(EstadoUsuario.ACTIVO, response.getEstado());
+
+        verify(usuarioRepository, times(1)).save(any(Usuario.class));
+    }
+
+    @Test
+    void login_deberiaRetornarUsuarioCuandoCredencialesSonCorrectas() {
+        LoginRequest request = new LoginRequest();
+        request.setIdentificador("paciente.prueba@rednorte.cl");
+        request.setPassword("123456");
+
+        Usuario usuario = Usuario.builder()
+                .id(1L)
+                .rut("80111224-5")
+                .nombre("Paciente")
+                .apellido("Prueba")
+                .email("paciente.prueba@rednorte.cl")
+                .password("PASSWORD_ENCRIPTADA")
+                .rol(Rol.PACIENTE)
+                .estado(EstadoUsuario.ACTIVO)
+                .build();
+
+        when(usuarioRepository.findByEmailOrRut(
+                "paciente.prueba@rednorte.cl",
+                "PACIENTEPRUEBA@REDNORTECL"
+        )).thenReturn(Optional.of(usuario));
+
+        when(passwordEncoder.matches("123456", "PASSWORD_ENCRIPTADA")).thenReturn(true);
+
+        AuthResponse response = usuarioService.login(request);
+
+        assertNotNull(response);
+        assertEquals("Inicio de sesion exitoso", response.getMensaje());
+        assertEquals("paciente.prueba@rednorte.cl", response.getEmail());
+        assertEquals(Rol.PACIENTE, response.getRol());
+    }
+
+    @Test
+    void login_deberiaLanzarErrorCuandoPasswordEsIncorrecta() {
+        LoginRequest request = new LoginRequest();
+        request.setIdentificador("paciente.prueba@rednorte.cl");
+        request.setPassword("incorrecta");
+
+        Usuario usuario = Usuario.builder()
+                .id(1L)
+                .rut("80111224-5")
+                .nombre("Paciente")
+                .apellido("Prueba")
+                .email("paciente.prueba@rednorte.cl")
+                .password("PASSWORD_ENCRIPTADA")
+                .rol(Rol.PACIENTE)
+                .estado(EstadoUsuario.ACTIVO)
+                .build();
+
+        when(usuarioRepository.findByEmailOrRut(
+                "paciente.prueba@rednorte.cl",
+                "PACIENTEPRUEBA@REDNORTECL"
+        )).thenReturn(Optional.of(usuario));
+
+        when(passwordEncoder.matches("incorrecta", "PASSWORD_ENCRIPTADA")).thenReturn(false);
+
+        RuntimeException exception = assertThrows(RuntimeException.class, () -> {
+            usuarioService.login(request);
+        });
+
+        assertEquals("Password incorrecta", exception.getMessage());
+    }
+}

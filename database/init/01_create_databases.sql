@@ -1,0 +1,3 @@
+CREATE DATABASE rednorte_auth_db;
+CREATE DATABASE rednorte_lista_espera_db;
+CREATE DATABASE rednorte_reasignacion_db;

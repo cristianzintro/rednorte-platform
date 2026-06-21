@@ -57,7 +57,7 @@ function Register({ apiUrl, onRegisterSuccess, onBack }) {
           Volver al login
         </button>
 
-        <h1>Registro paciente</h1>
+        <h1 className="register-title">Registro paciente</h1>
         <p className="subtitle">
           Crea tu cuenta para consultar solicitudes y listas de espera.
         </p>

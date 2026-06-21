@@ -1,16 +1,81 @@
-# React + Vite
+# RedNorte Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend desarrollado en React + Vite para la plataforma RedNorte, orientada a la gestión de listas de espera hospitalarias, autenticación de pacientes/trabajadores y visualización de solicitudes médicas.
 
-Currently, two official plugins are available:
+## Tecnologías utilizadas
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React
+- Vite
+- JavaScript
+- CSS
+- NPM
+- API REST
 
-## React Compiler
+## Estructura del proyecto
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+src/
+- assets/
+- components/
+  - atoms/
+  - molecules/
+  - organisms/
+  - pages/
+- data/
+- utils/
 
-## Expanding the ESLint configuration
+## Instalación
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Desde la carpeta principal del proyecto, ingresar a la carpeta del frontend:
+
+cd rednorte-fronten
+
+Luego instalar dependencias:
+
+npm install
+
+## Ejecución en desarrollo
+
+Para iniciar el frontend:
+
+npm run dev
+
+La aplicación queda disponible en:
+
+http://localhost:5173/
+
+## Backend requerido
+
+Antes de ejecutar el frontend, deben estar activos los siguientes servicios backend:
+
+- BFF Service: http://localhost:8080
+- Auth Service: http://localhost:8081
+- Lista Espera Service: http://localhost:8082
+- Reasignación Service: http://localhost:8083
+
+## Funcionalidades principales
+
+- Página principal del portal RedNorte.
+- Login de paciente.
+- Login de trabajador.
+- Registro de pacientes.
+- Visualización de solicitudes médicas.
+- Gestión de lista de espera desde panel administrativo.
+- Cambio de estado de solicitudes médicas.
+
+## Comandos disponibles
+
+npm install
+
+npm run dev
+
+npm run build
+
+npm run preview
+
+## Comunicación con backend
+
+El frontend se comunica con el Backend For Frontend mediante API REST. El BFF centraliza las llamadas hacia los microservicios internos, permitiendo mantener una separación clara entre la interfaz de usuario y la lógica de negocio.
+
+## Observaciones
+
+Este componente frontend forma parte de una arquitectura basada en microservicios, donde cada servicio cumple una responsabilidad específica dentro de la plataforma RedNorte.

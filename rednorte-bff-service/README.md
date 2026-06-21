@@ -1,6 +1,8 @@
 # rednorte-bff-service
 
-Backend For Frontend de RedNorte. Se ejecuta en el puerto 8080 y centraliza el consumo del frontend hacia los microservicios internos.
+Backend For Frontend de RedNorte. 
+Se ejecuta en el puerto 8080 y centraliza el consumo del frontend 
+hacia los microservicios internos.
 
 ## Servicios internos
 

@@ -109,3 +109,78 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+
+/* AJUSTE VISUAL REDNORTE: títulos y botones visibles */
+.card h1,
+.hero-card h1,
+.page h1,
+.dashboard-shell h1 {
+  color: #4b5563 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+.card h2,
+.card h3,
+.hero-card h2,
+.hero-card h3,
+.page h2,
+.page h3,
+.dashboard-shell h2,
+.dashboard-shell h3 {
+  color: #0d47a1 !important;
+  opacity: 1 !important;
+}
+
+.card .subtitle,
+.hero-card .subtitle,
+.page .subtitle {
+  color: #3f5f7a !important;
+  opacity: 1 !important;
+}
+
+/* Botón volver más visible */
+.link-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #eff6ff !important;
+  color: #0d47a1 !important;
+  border: 1px solid #bfdbfe !important;
+  border-radius: 999px;
+  font-weight: 800;
+  cursor: pointer;
+  margin: 0 auto 24px auto;
+  padding: 10px 18px;
+  transition: all 0.2s ease;
+}
+
+.link-button:hover {
+  background: #dbeafe !important;
+  transform: translateY(-1px);
+}
+
+/* Título específico para registro/login */
+.register-title,
+.login-title {
+  color: #4b5563 !important;
+  opacity: 1 !important;
+  font-size: 2.5rem;
+  font-weight: 800;
+  text-align: center;
+  margin: 1.5rem 0 1rem;
+}
+
+/* Centrar encabezado de formularios */
+.card {
+  text-align: center;
+}
+
+.form {
+  text-align: left;
+}
+
+.form .btn {
+  text-align: center;
+}
